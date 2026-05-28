@@ -1,0 +1,137 @@
+media:
+  input: public/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp, svg]
+  rename: safe
+
+content:
+  - name: posts
+    label: Blog Posts
+    type: collection
+    path: src/content/posts
+    format: yaml-frontmatter
+    filename: "{fields.title}.mdx"
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: seoTitle
+        label: SEO Title
+        type: string
+        required: false
+      - name: seoDescription
+        label: SEO Description
+        type: text
+        required: false
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+      - name: featured
+        label: Featured
+        type: boolean
+        default: false
+      - name: date
+        label: Publish Date
+        type: date
+      - name: category
+        label: Category
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: author
+        label: Author
+        type: string
+        default: Shiraz Qamar
+      - name: readingTime
+        label: Reading Time
+        type: string
+        required: false
+      - name: coverImage
+        label: Cover Image
+        type: image
+        required: false
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          format: markdown
+          media: true
+          path: public/uploads
+          rename: safe
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    format: yaml-frontmatter
+    filename: "{fields.title}.mdx"
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: seoTitle
+        label: SEO Title
+        type: string
+        required: false
+      - name: seoDescription
+        label: SEO Description
+        type: text
+        required: false
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+      - name: featured
+        label: Featured
+        type: boolean
+        default: false
+      - name: date
+        label: Date
+        type: date
+      - name: category
+        label: Category
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: url
+        label: Public URL
+        type: string
+        required: false
+      - name: role
+        label: Role
+        type: string
+      - name: status
+        label: Status
+        type: string
+      - name: services
+        label: Services
+        type: string
+        list: true
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          format: markdown
+          media: true
+          path: public/uploads
+          rename: safe
+
+settings:
+  hide: false
+  content:
+    merge: true
+  commit:
+    templates:
+      create: "content: create {name}"
+      update: "content: update {name}"
+      delete: "content: delete {name}"

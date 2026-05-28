@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  date: Date;
+  category: string;
+  tags?: string[];
+}
+
+const { title, description, href, date, category, tags = [] } = Astro.props;
+---
+
+<article class="list-item" data-post-card data-title={title.toLowerCase()} data-category={category.toLowerCase()} data-tags={tags.join(' ').toLowerCase()}>
+  <span class="eyebrow">{category} · {date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+  <h2><a href={href}>{title}</a></h2>
+  <p>{description}</p>
+  <ul class="meta">
+    {tags.slice(0, 5).map((tag) => <li class="tag">{tag}</li>)}
+  </ul>
+</article>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+
+const posts = (await getCollection('posts', ({ data }) => data.published)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const categories = [...new Set(posts.map((post) => post.data.category))];
+---
+
+<BaseLayout title={`Writing | ${site.name}`} description="Essays and practical notes from Shiraz Qamar on AI, automation, funnels, CRM, web growth, and business systems.">
+  <section class="hero">
+    <div class="shell">
+      <h1 class="display">Writing for builders.</h1>
+      <p class="lead">A static Markdown/MDX blog for practical ideas on business growth, automation, AI, CRM, websites, security, and marketing systems.</p>
+    </div>
+  </section>
+
+  <section class="section compact">
+    <div class="shell">
+      <div class="filter-panel">
+        <input id="post-filter" type="search" placeholder="Search by title, category, or tag" aria-label="Search posts" />
+      </div>
+      <ul class="meta" aria-label="Available categories">
+        {categories.map((category) => <li class="tag">{category}</li>)}
+      </ul>
+      <div class="list" id="post-list">
+        {posts.map((post) => (
+          <PostCard title={post.data.title} description={post.data.description} href={`/blog/${post.id}/`} date={post.data.date} category={post.data.category} tags={post.data.tags} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const input = document.querySelector<HTMLInputElement>('#post-filter');
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-post-card]')];
+
+    input?.addEventListener('input', () => {
+      const query = input.value.toLowerCase().trim();
+      cards.forEach((card) => {
+        const text = `${card.dataset.title} ${card.dataset.category} ${card.dataset.tags}`;
+        card.hidden = query.length > 0 && !text.includes(query);
+      });
+    });
+  </script>
+</BaseLayout>

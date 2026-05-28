@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  tags?: string[];
+  url?: string;
+}
+
+const { title, description, category, tags = [], url } = Astro.props;
+---
+
+<article class="card">
+  <span class="eyebrow">{category}</span>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  {url && <a href={url} target="_blank" rel="noreferrer">Visit project</a>}
+  <ul class="meta" aria-label={`${title} tags`}>
+    {tags.slice(0, 4).map((tag) => <li class="tag">{tag}</li>)}
+  </ul>
+</article>

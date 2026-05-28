@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { expertise, site } from '../data/site';
+---
+
+<BaseLayout title={`About ${site.name}`} description="Professional background, expertise, and operating approach for Shiraz Qamar.">
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <h1 class="display">Builder of growth systems for entrepreneurs.</h1>
+        <p class="lead">
+          Shiraz Qamar is publicly positioned as a marketing, technology, and turnkey solutions expert with more than 20 years of experience helping organizations improve growth and operations.
+        </p>
+      </div>
+      <aside class="signal-panel">
+        <img class="signal-map" src="/uploads/strategy-field.svg" alt="" />
+        <div class="signal-caption">
+          <span class="eyebrow">Operating approach</span>
+          <strong>Strategy is only useful when it can be shipped.</strong>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell split">
+      <div class="rail">
+        <span class="eyebrow">Background</span>
+        <p>The current public site cites work across 500+ organizations and names AOL, HP, SBC-YAHOO, and AT&T as past company references.</p>
+      </div>
+      <div class="article-body">
+        <p>
+          The strongest public thread in Shiraz’s profile is practical business building: high-converting websites, funnels, CRM setup, marketing automation, AI, hosting, design, advertising, and web security.
+        </p>
+        <p>
+          This redesign frames that experience as a founder-level portfolio: a place for partners, clients, and collaborators to understand the work, the operating philosophy, and the public brand ecosystem without inheriting the old site’s design.
+        </p>
+        <h2>Values and approach</h2>
+        <p>
+          The approach is direct: reduce friction, build durable systems, use technology where it compounds, and keep business outcomes visible. The goal is not more tools. The goal is a business that can sell, serve, measure, and improve faster.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <SectionHead eyebrow="Expertise" title="A practical stack for modern business growth." />
+      <div class="grid">
+        {expertise.map((item) => (
+          <div class="card">
+            <h3>{item}</h3>
+            <p>Connected to measurable growth, smoother operations, and clearer decision-making.</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
