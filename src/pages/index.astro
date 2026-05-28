@@ -1,113 +1,131 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHead from '../components/SectionHead.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
-import { brandReferences, expertise, proofPoints, site } from '../data/site';
+import { approach, proofPoints, site } from '../data/site';
 import { getCollection } from 'astro:content';
 
-const projects = (await getCollection('projects', ({ data }) => data.published && data.featured)).slice(0, 3);
-const posts = (await getCollection('posts', ({ data }) => data.published)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const preferredProjectOrder = ['fostio', 'millionify', 'millionify-club', 'apps-aware'];
+const projects = (await getCollection('projects', ({ data }) => data.published))
+  .sort((a, b) => preferredProjectOrder.indexOf(a.id) - preferredProjectOrder.indexOf(b.id));
+const posts = (await getCollection('posts', ({ data }) => data.published))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
 ---
 
 <BaseLayout title={site.title} description={site.description}>
-  <section class="hero">
-    <div class="shell hero-grid">
-      <div>
-        <h1 class="display">Profitable, future-proof business systems.</h1>
-        <p class="lead">
-          Shiraz Qamar helps entrepreneurs use technology, automation, marketing systems, and AI to build businesses that are easier to sell, scale, and operate.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="/contact/">Start a conversation</a>
-          <a class="button secondary" href="/portfolio/">View public brands</a>
-        </div>
+  <section id="home" class="hero-home">
+    <div class="hero-copy">
+      <p class="kicker">Entrepreneur. Builder. Growth Strategist.</p>
+      <h1>Shiraz Qamar</h1>
+      <p class="hero-statement">Helping entrepreneurs build profitable future-proof businesses.</p>
+      <div class="capability-row" aria-label="Core capabilities">
+        <span>Business growth</span>
+        <span>Automation</span>
+        <span>AI</span>
+        <span>Websites</span>
+        <span>Funnels</span>
+        <span>CRM</span>
       </div>
-      <aside class="signal-panel portrait-panel" aria-label="Portrait of Shiraz Qamar">
-        <img class="portrait" src="/uploads/shiraz-qamar-portrait.webp" width="1060" height="1600" alt="Shiraz Qamar in a suit" />
-        <div class="signal-caption">
-          <span class="eyebrow">Founder profile</span>
-          <strong>Strategy, delivery, and systems thinking in one room.</strong>
-        </div>
-      </aside>
+      <p class="hero-note">
+        I partner with founders and businesses to turn ideas into scalable systems using technology, automation, AI, websites, funnels, CRM and digital marketing.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="#portfolio">Explore my work</a>
+      </div>
+    </div>
+
+    <div class="hero-portrait" aria-label="Portrait of Shiraz Qamar seated in a warm founder office">
+      <img src="/uploads/shiraz-qamar-sofa-hero.webp" width="1792" height="1024" alt="Shiraz Qamar seated on a sofa in a warm founder office" />
+      <div class="proof-card" aria-label="Credibility signals">
+        {proofPoints.slice(0, 2).map((point) => (
+          <div>
+            <strong>{point.value}</strong>
+            <span>{point.label}</span>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="section compact">
-    <div class="shell stats" aria-label="Credibility signals">
-      {proofPoints.map((point) => (
-        <div class="stat">
-          <strong>{point.value}</strong>
-          <span>{point.label}</span>
-        </div>
+  <section id="about" class="story-panel" aria-labelledby="about-title">
+    <div class="story-image" aria-hidden="true">
+      <div class="vase-shape"></div>
+    </div>
+    <div class="story-copy">
+      <h2 id="about-title">I build growth engines that <span>compound.</span></h2>
+      <p>
+        Over two decades, I’ve helped startups and established businesses attract the right audience, convert them into customers, and keep them for the long term.
+      </p>
+      <p class="signature">Shiraz Qamar</p>
+      <small>Entrepreneur · Growth Strategist</small>
+    </div>
+    <div id="services" class="approach-grid">
+      {approach.map((item) => (
+        <article>
+          <div class="approach-icon" aria-hidden="true">✦</div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
       ))}
     </div>
   </section>
 
-  <section class="section">
-    <div class="shell">
-      <SectionHead eyebrow="Expertise" title="From website to workflow, the work is built around growth." intro="The current public profile points to a broad operating system: marketing, automation, AI, funnels, CRM, hosting, security, and digital products." />
-      <div class="grid">
-        {expertise.map((item) => (
-          <div class="card">
-            <h3>{item}</h3>
-            <p>Designed as part of a larger growth system, not a disconnected tactic.</p>
-          </div>
-        ))}
-      </div>
+  <section id="portfolio" class="brand-strip" aria-labelledby="portfolio-title">
+    <div class="brand-intro">
+      <h2 id="portfolio-title">Brands I build</h2>
+      <p>Products, platforms and communities that power business growth.</p>
+    </div>
+    <div class="brand-list">
+      {projects.map((project) => (
+        <ProjectCard
+          title={project.data.title}
+          description={project.data.description}
+          category={project.data.category}
+          tags={project.data.tags}
+          url={project.data.url}
+          logo={project.data.logo}
+        />
+      ))}
     </div>
   </section>
 
-  <section class="section">
-    <div class="shell">
-      <SectionHead eyebrow="Featured work" title="Four focused brand references." intro="These entries now use current public positioning from each brand website, with local logo assets pulled from the brand homepages." />
-      <div class="grid">
-        {projects.map((project) => (
-          <ProjectCard title={project.data.title} description={project.data.description} category={project.data.category} tags={project.data.tags} url={project.data.url} logo={project.data.logo} />
-        ))}
-      </div>
-      <div class="inline-actions">
-        <a class="button secondary" href="/portfolio/">Explore all projects</a>
-      </div>
+  <section id="ask-shiraz" class="ask-section" aria-labelledby="ask-title">
+    <div class="ask-copy">
+      <p class="kicker">Ask Shiraz</p>
+      <h2 id="ask-title">Real questions. Practical answers.</h2>
+      <p>
+        I answer questions on business, marketing, automation, AI and the latest technologies through practical articles and videos.
+      </p>
+      <a class="button light" href="/blog/">Browse all answers <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="post-preview-grid">
+      {posts.map((post) => (
+        <PostCard
+          title={post.data.title}
+          description={post.data.description}
+          href={`/blog/${post.id}/`}
+          date={post.data.date}
+          category={post.data.category}
+          tags={post.data.tags}
+        />
+      ))}
     </div>
   </section>
 
-  <section class="section compact">
-    <div class="shell split">
-      <div class="rail">
-        <span class="eyebrow">Brand ecosystem</span>
-        <h2>{brandReferences.length} brands, one operating thesis.</h2>
-        <p>Build the platform, agency, community, and software-research layers a modern entrepreneur can grow from.</p>
-      </div>
-      <div class="list">
-        {brandReferences.map((brand) => (
-          <div class="list-item">
-            <h3>{brand}</h3>
-            <p>Curated from the brand's current public website and kept as an editable portfolio entry.</p>
-          </div>
-        ))}
-      </div>
+  <section id="contact" class="contact-band" aria-labelledby="contact-title">
+    <div>
+      <p class="kicker">Contact</p>
+      <h2 id="contact-title">Let’s build something extraordinary together.</h2>
+      <p>
+        Whether you’re a founder with an idea or an established business ready to scale, I’d love to explore how we can work together.
+      </p>
+      <a class="button light" href={`mailto:${site.email}?subject=Project inquiry for Shiraz Qamar`}>Start a conversation <span aria-hidden="true">→</span></a>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="shell">
-      <SectionHead eyebrow="Writing" title="Practical notes for entrepreneurs building with technology." />
-      <div class="list">
-        {posts.map((post) => (
-          <PostCard title={post.data.title} description={post.data.description} href={`/blog/${post.id}/`} date={post.data.date} category={post.data.category} tags={post.data.tags} />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section compact">
-    <div class="shell cta-band">
-      <h2>Have a business, funnel, website, CRM, or automation problem worth solving properly?</h2>
-      <div class="inline-actions">
-        <a class="button" href={`mailto:${site.email}`}>Email Shiraz</a>
-        <a class="button secondary" href="/contact/">Contact options</a>
-      </div>
+    <div class="contact-still" aria-hidden="true">
+      <div class="cup"></div>
+      <div class="plant"></div>
     </div>
   </section>
 </BaseLayout>

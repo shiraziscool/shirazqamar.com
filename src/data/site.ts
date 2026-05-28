@@ -7,11 +7,13 @@ export const site = {
   email: 'shiraziscool@gmail.com',
   location: 'Gurgaon, Haryana',
   nav: [
-    { href: '/', label: 'Home' },
-    { href: '/about/', label: 'About' },
-    { href: '/portfolio/', label: 'Portfolio' },
+    { href: '/#home', label: 'Home' },
+    { href: '/#about', label: 'About' },
+    { href: '/#services', label: 'Services' },
+    { href: '/#portfolio', label: 'Portfolio' },
     { href: '/blog/', label: 'Writing' },
-    { href: '/contact/', label: 'Contact' },
+    { href: '/#ask-shiraz', label: 'Ask Shiraz' },
+    { href: '/#contact', label: 'Contact' },
   ],
 };
 
@@ -37,4 +39,23 @@ export const brandReferences = [
   'Millionify',
   'Millionify Club',
   'Apps Aware',
+];
+
+export const approach = [
+  {
+    title: 'Strategic',
+    description: 'We start with your business goals and turn them into a clear, achievable roadmap.',
+  },
+  {
+    title: 'Systemized',
+    description: 'We design connected systems for marketing, sales, delivery, and follow-up.',
+  },
+  {
+    title: 'Automated',
+    description: 'We automate repetitive tasks so your team can stay focused on growth.',
+  },
+  {
+    title: 'Measurable',
+    description: 'We track what matters and optimize for long-term, profitable growth.',
+  },
 ];

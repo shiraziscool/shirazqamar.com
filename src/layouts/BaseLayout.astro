@@ -49,16 +49,17 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN;
     <header class="site-header">
       <nav class="nav shell" aria-label="Primary navigation">
         <a class="brand" href="/" aria-label={`${site.name} home`}>
-          <span class="brand-mark" aria-hidden="true">SQ</span>
-          <span>{site.name}</span>
+          <span class="brand-script">{site.name}</span>
+          <span class="brand-subtitle">Entrepreneur · Growth Strategist</span>
         </a>
         <ul class="nav-links">
           {site.nav.map((item) => (
             <li>
-              <a href={item.href} aria-current={Astro.url.pathname === item.href ? 'page' : undefined}>{item.label}</a>
+              <a href={item.href} aria-current={item.href === '/blog/' && Astro.url.pathname.startsWith('/blog') ? 'page' : undefined}>{item.label}</a>
             </li>
           ))}
         </ul>
+        <a class="nav-cta" href="/#contact">Start a conversation <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="main">
