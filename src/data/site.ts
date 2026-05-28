@@ -11,7 +11,7 @@ export const site = {
     { href: '/#about', label: 'About' },
     { href: '/#services', label: 'Services' },
     { href: '/#portfolio', label: 'Portfolio' },
-    { href: '/blog/', label: 'Writing' },
+    { href: '/blog/', label: 'Blog' },
     { href: '/#ask-shiraz', label: 'Ask Shiraz' },
     { href: '/#contact', label: 'Contact' },
   ],
@@ -29,7 +29,7 @@ export const expertise = [
 ];
 
 export const proofPoints = [
-  { value: '20+', label: 'years building technology-led growth systems' },
+  { value: '22+', label: 'years building technology-led growth systems' },
   { value: '500+', label: 'organizations supported through strategy and delivery' },
   { value: '4', label: 'active brand references curated into this portfolio' },
 ];

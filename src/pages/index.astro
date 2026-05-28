@@ -11,6 +11,40 @@ const projects = (await getCollection('projects', ({ data }) => data.published))
 const posts = (await getCollection('posts', ({ data }) => data.published))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
+
+const aboutParagraphs = [
+  'Meet Shiraz, the marketing and turnkey solutions genius with over 20 years of experience. Shiraz has consistently achieved remarkable success, delivering outstanding results to more than 500 organizations. With an impressive portfolio that includes working with prestigious Fortune 500 companies such as AOL, HP, SBC-YAHOO, and AT&T, he has solidified his reputation as a top-tier professional. As a result, Shiraz’s vast experience and proven track record makes him an invaluable and highly sought-after asset for any business. His expertise in marketing, business automation and artificial intelligence is unparalleled, and he is always ahead of the curve when it comes to leveraging cutting-edge technologies to skyrocket corporate performance.',
+  'Shiraz leads a powerful team of experts who specialise in website development, marketing funnel development, CRM setup, advertisement, email marketing, web hosting, marketing automation, artificial intelligence, designing, and web security. Together, they work tirelessly to supercharge your business and streamline your operations. Their technical knowledge is vast and varied, covering everything from designing and building high-converting websites to setting up efficient marketing funnels, ensuring that your brand stands out and reaches its target audience.',
+  'Over the last few years, Shiraz and his team have not only helped numerous organisations achieve their goals but have also built some amazing startups in the field of All-In-One sales and marketing software, website hosting, web development & marketing agency, website security, and business apps. Their experience in building successful startups has given them a unique perspective and understanding of the challenges that new businesses face. They know what it takes to launch, grow and scale a business, and they are ready to share that expertise with their clients. With their guidance, you can turn your startup into a success story and take your business to the next level.',
+  'Choose Shiraz and his team to take your brand to the next level and experience the difference for yourself. Don’t settle for mediocre results when you can work with marketing and turnkey solutions experts with over 20 years of experience and a proven track record of success.',
+];
+
+const brandStories = [
+  {
+    id: 'fostio',
+    title: 'Fostio',
+    eyebrow: 'Growth platform',
+    text: 'Fostio is the all-in-one growth platform layer: CRM, funnels, automation, websites, courses, bookings, communication tools and AI-powered content workflows in one connected environment. It is built for businesses that want fewer disconnected tools and a clearer operating system for sales, marketing and delivery.',
+  },
+  {
+    id: 'millionify',
+    title: 'Millionify',
+    eyebrow: 'Digital growth agency',
+    text: 'Millionify is the execution engine for businesses that need expert help turning strategy into digital assets. The brand brings together website development, SEO, social media, paid advertising, funnels, hosting and content so clients can grow online without coordinating a dozen separate vendors.',
+  },
+  {
+    id: 'millionify-club',
+    title: 'Millionify Club',
+    eyebrow: 'Founder community',
+    text: 'Millionify Club gives entrepreneurs and marketers a dedicated space for learning, practical discussion and shared growth. It is designed around community, courses, live conversations and business-building ideas that help members stay current and move faster.',
+  },
+  {
+    id: 'apps-aware',
+    title: 'Apps Aware',
+    eyebrow: 'Software research',
+    text: 'Apps Aware supports the decision-making side of modern business by publishing software comparisons, pricing guides, alternatives and category research. It helps founders and operators understand which apps fit their workflow before they commit time, money and team energy.',
+  },
+];
 ---
 
 <BaseLayout title={site.title} description={site.description}>
@@ -51,7 +85,7 @@ const posts = (await getCollection('posts', ({ data }) => data.published))
 
   <section id="about" class="story-panel" aria-labelledby="about-title">
     <div class="story-image" aria-hidden="true">
-      <div class="vase-shape"></div>
+      <img src="/uploads/warm-office-still.webp" width="900" height="600" alt="" loading="lazy" />
     </div>
     <div class="story-copy">
       <h2 id="about-title">I build growth engines that <span>compound.</span></h2>
@@ -74,7 +108,7 @@ const posts = (await getCollection('posts', ({ data }) => data.published))
 
   <section id="portfolio" class="brand-strip" aria-labelledby="portfolio-title">
     <div class="brand-intro">
-      <h2 id="portfolio-title">Brands I build</h2>
+      <h2 id="portfolio-title">My Brands</h2>
       <p>Products, platforms and communities that power business growth.</p>
     </div>
     <div class="brand-list">
@@ -91,12 +125,47 @@ const posts = (await getCollection('posts', ({ data }) => data.published))
     </div>
   </section>
 
+  <section class="about-longform" aria-labelledby="about-shiraz-title">
+    <div class="about-longform-head">
+      <p class="kicker">About Shiraz Qamar</p>
+      <h2 id="about-shiraz-title">A builder for businesses that want practical growth, not noise.</h2>
+    </div>
+    <div class="about-longform-copy">
+      {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="brand-deep-dive" aria-labelledby="brand-details-title">
+    <div class="section-head">
+      <p class="kicker">Brand ecosystem</p>
+      <h2 id="brand-details-title">Four connected brands, each solving a different growth problem.</h2>
+    </div>
+    <div class="brand-story-list">
+      {brandStories.map((story) => {
+        const project = projects.find((item) => item.id === story.id);
+        return (
+          <article class="brand-story">
+            <div class="brand-story-media">
+              {project?.data.logo && <img src={project.data.logo} alt={`${story.title} logo`} loading="lazy" />}
+            </div>
+            <div class="brand-story-copy">
+              <p class="kicker">{story.eyebrow}</p>
+              <h3>{story.title}</h3>
+              <p>{story.text}</p>
+              {project?.data.url && <a href={project.data.url} target="_blank" rel="noreferrer">Visit {story.title} <span aria-hidden="true">→</span></a>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
   <section id="ask-shiraz" class="ask-section" aria-labelledby="ask-title">
     <div class="ask-copy">
       <p class="kicker">Ask Shiraz</p>
-      <h2 id="ask-title">Real questions. Practical answers.</h2>
+      <h2 id="ask-title">Practical thinking for builders.</h2>
       <p>
-        I answer questions on business, marketing, automation, AI and the latest technologies through practical articles and videos.
+        Short, direct answers on business, marketing, automation, AI and the systems that make growth easier to repeat.
       </p>
       <a class="button light" href="/blog/">Browse all answers <span aria-hidden="true">→</span></a>
     </div>
@@ -115,17 +184,27 @@ const posts = (await getCollection('posts', ({ data }) => data.published))
   </section>
 
   <section id="contact" class="contact-band" aria-labelledby="contact-title">
-    <div>
+    <div class="contact-content">
       <p class="kicker">Contact</p>
       <h2 id="contact-title">Let’s build something extraordinary together.</h2>
       <p>
         Whether you’re a founder with an idea or an established business ready to scale, I’d love to explore how we can work together.
       </p>
-      <a class="button light" href={`mailto:${site.email}?subject=Project inquiry for Shiraz Qamar`}>Start a conversation <span aria-hidden="true">→</span></a>
     </div>
-    <div class="contact-still" aria-hidden="true">
-      <div class="cup"></div>
-      <div class="plant"></div>
-    </div>
+    <form class="contact-form" action={`mailto:${site.email}`} method="post" enctype="text/plain">
+      <label>
+        <span>Name</span>
+        <input name="name" autocomplete="name" required />
+      </label>
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" autocomplete="email" required />
+      </label>
+      <label class="full">
+        <span>What would you like to build?</span>
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+      <button class="button light" type="submit">Send inquiry <span aria-hidden="true">→</span></button>
+    </form>
   </section>
 </BaseLayout>
