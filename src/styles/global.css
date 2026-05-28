@@ -367,6 +367,21 @@ svg {
   line-height: 1.08;
 }
 
+.brand-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 70px;
+  margin-bottom: 18px;
+}
+
+.brand-logo {
+  width: auto;
+  max-width: 190px;
+  max-height: 54px;
+  object-fit: contain;
+}
+
 .card p {
   color: var(--muted);
 }

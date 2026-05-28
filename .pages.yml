@@ -56,6 +56,10 @@ content:
         label: Cover Image
         type: image
         required: false
+      - name: logo
+        label: Logo
+        type: image
+        required: false
       - name: body
         label: Body
         type: rich-text
@@ -117,6 +121,10 @@ content:
         label: Services
         type: string
         list: true
+      - name: logo
+        label: Logo
+        type: image
+        required: false
       - name: body
         label: Body
         type: rich-text

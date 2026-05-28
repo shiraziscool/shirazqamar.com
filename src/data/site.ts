@@ -29,14 +29,12 @@ export const expertise = [
 export const proofPoints = [
   { value: '20+', label: 'years building technology-led growth systems' },
   { value: '500+', label: 'organizations supported through strategy and delivery' },
-  { value: '6', label: 'public brand and product references from the current site' },
+  { value: '4', label: 'active brand references curated into this portfolio' },
 ];
 
 export const brandReferences = [
-  'Millionify ONE',
-  'SitesFly',
+  'Fostio',
   'Millionify',
-  'App Club',
-  'Secure Pals',
+  'Millionify Club',
   'Apps Aware',
 ];

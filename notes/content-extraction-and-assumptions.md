@@ -10,7 +10,9 @@ Source inspected: `https://shirazqamar.com/` and public sitemap pages from the c
 - Proof point: 500+ organizations.
 - Company references named publicly: AOL, HP, SBC-YAHOO, AT&T.
 - Expertise: marketing, business automation, AI, websites, funnels, CRM setup, advertising, email marketing, hosting, design, web security, startup growth.
-- Public brand references: Millionify ONE, SitesFly, Millionify, App Club, Secure Pals, Apps Aware.
+- Original public brand references: Millionify ONE, SitesFly, Millionify, App Club, Secure Pals, Apps Aware.
+- Current curated brand set after the follow-up update: Fostio, Millionify, Millionify Club, and AppsAware.
+- Fostio, Millionify, Millionify Club, and AppsAware descriptions were refreshed from their own current public websites.
 - Location: Gurgaon, Haryana.
 - Email: `shiraziscool@gmail.com`.
 - Content idea: Ask Shiraz, questions about business, marketing, and technology answered through posts or videos.
@@ -25,3 +27,5 @@ Source inspected: `https://shirazqamar.com/` and public sitemap pages from the c
 ## Draft content created
 
 The initial blog posts are draft educational content based on the public themes above. They should be reviewed by Shiraz before production publishing.
+
+Old portfolio entries for Millionify ONE, SitesFly, App Club, and Secure Pals were removed from the staging site by request.

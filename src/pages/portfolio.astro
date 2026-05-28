@@ -12,7 +12,7 @@ const projects = (await getCollection('projects', ({ data }) => data.published))
   <section class="hero">
     <div class="shell">
       <h1 class="display">Public brand and product references.</h1>
-      <p class="lead">A structured portfolio foundation built from public references on the current live site. More detailed case studies can be added later.</p>
+      <p class="lead">A structured portfolio foundation focused on Fostio, Millionify, Millionify Club, and AppsAware. More detailed case studies can be added later.</p>
     </div>
   </section>
 
@@ -21,7 +21,7 @@ const projects = (await getCollection('projects', ({ data }) => data.published))
       <SectionHead eyebrow="Projects" title="Built to expand into case studies." />
       <div class="grid">
         {projects.map((project) => (
-          <ProjectCard title={project.data.title} description={project.data.description} category={project.data.category} tags={project.data.tags} url={project.data.url} />
+          <ProjectCard title={project.data.title} description={project.data.description} category={project.data.category} tags={project.data.tags} url={project.data.url} logo={project.data.logo} />
         ))}
       </div>
     </div>

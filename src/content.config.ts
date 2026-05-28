@@ -13,6 +13,7 @@ const baseSchema = z.object({
   category: z.string(),
   tags: z.array(z.string()).default([]),
   coverImage: z.string().optional(),
+  logo: z.string().optional(),
 });
 
 const posts = defineCollection({

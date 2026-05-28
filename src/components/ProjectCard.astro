@@ -5,12 +5,18 @@ interface Props {
   category: string;
   tags?: string[];
   url?: string;
+  logo?: string;
 }
 
-const { title, description, category, tags = [], url } = Astro.props;
+const { title, description, category, tags = [], url, logo } = Astro.props;
 ---
 
 <article class="card">
+  {logo && (
+    <div class="brand-logo-wrap">
+      <img class="brand-logo" src={logo} alt={`${title} logo`} loading="lazy" />
+    </div>
+  )}
   <span class="eyebrow">{category}</span>
   <h3>{title}</h3>
   <p>{description}</p>

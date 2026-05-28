@@ -60,10 +60,10 @@ const posts = (await getCollection('posts', ({ data }) => data.published)).sort(
 
   <section class="section">
     <div class="shell">
-      <SectionHead eyebrow="Featured work" title="Public brand references from the existing site." intro="These are carried forward as portfolio entries, with fresh structure and without copying the old design." />
+      <SectionHead eyebrow="Featured work" title="Four focused brand references." intro="These entries now use current public positioning from each brand website, with local logo assets pulled from the brand homepages." />
       <div class="grid">
         {projects.map((project) => (
-          <ProjectCard title={project.data.title} description={project.data.description} category={project.data.category} tags={project.data.tags} url={project.data.url} />
+          <ProjectCard title={project.data.title} description={project.data.description} category={project.data.category} tags={project.data.tags} url={project.data.url} logo={project.data.logo} />
         ))}
       </div>
       <div class="inline-actions">
@@ -77,13 +77,13 @@ const posts = (await getCollection('posts', ({ data }) => data.published)).sort(
       <div class="rail">
         <span class="eyebrow">Brand ecosystem</span>
         <h2>{brandReferences.length} brands, one operating thesis.</h2>
-        <p>Build the channels, tools, security, content, and automation a modern business needs to keep moving.</p>
+        <p>Build the platform, agency, community, and software-research layers a modern entrepreneur can grow from.</p>
       </div>
       <div class="list">
         {brandReferences.map((brand) => (
           <div class="list-item">
             <h3>{brand}</h3>
-            <p>Public brand reference from the current shirazqamar.com content extraction.</p>
+            <p>Curated from the brand's current public website and kept as an editable portfolio entry.</p>
           </div>
         ))}
       </div>
