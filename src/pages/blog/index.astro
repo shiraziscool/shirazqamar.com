@@ -6,29 +6,51 @@ import { site } from '../../data/site';
 
 const posts = (await getCollection('posts', ({ data }) => data.published)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const categories = [...new Set(posts.map((post) => post.data.category))];
+const featured = posts[0];
+const remainingPosts = posts.slice(1);
 ---
 
-<BaseLayout title={`Writing | ${site.name}`} description="Essays and practical notes from Shiraz Qamar on AI, automation, funnels, CRM, web growth, and business systems.">
-  <section class="hero">
-    <div class="shell">
-      <h1 class="display">Writing for builders.</h1>
-      <p class="lead">A static Markdown/MDX blog for practical ideas on business growth, automation, AI, CRM, websites, security, and marketing systems.</p>
+<BaseLayout title={`Blog | ${site.name}`} description="Practical essays from Shiraz Qamar on AI, automation, funnels, CRM, web growth, and business systems.">
+  <section class="blog-hero">
+    <div class="blog-hero-copy">
+      <p class="kicker">Ask Shiraz</p>
+      <h1>Practical thinking for AI-powered business growth.</h1>
+      <p>
+        A focused library for founders, marketers, and operators who want websites, funnels, CRM,
+        automation, and AI working together as one growth system.
+      </p>
+      <div class="blog-search">
+        <input id="post-filter" type="search" placeholder="Search articles, categories, or tags" aria-label="Search posts" />
+      </div>
     </div>
+    {featured && (
+      <article class="featured-post" data-post-card data-title={featured.data.title.toLowerCase()} data-category={featured.data.category.toLowerCase()} data-tags={featured.data.tags.join(' ').toLowerCase()}>
+        <p class="kicker">Featured essay</p>
+        <h2><a href={`/blog/${featured.id}/`}>{featured.data.title}</a></h2>
+        <p>{featured.data.description}</p>
+        <div class="featured-meta">
+          <span>{featured.data.category}</span>
+          <span>{featured.data.readingTime}</span>
+          <span>{featured.data.date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+        </div>
+      </article>
+    )}
   </section>
 
-  <section class="section compact">
-    <div class="shell">
-      <div class="filter-panel">
-        <input id="post-filter" type="search" placeholder="Search by title, category, or tag" aria-label="Search posts" />
+  <section class="blog-index-section">
+    <div class="blog-index-head">
+      <div>
+        <p class="kicker">Latest articles</p>
+        <h2>Systems, automation, AI, and practical growth.</h2>
       </div>
-      <ul class="meta" aria-label="Available categories">
-        {categories.map((category) => <li class="tag">{category}</li>)}
+      <ul class="category-pills" aria-label="Available categories">
+        {categories.map((category) => <li>{category}</li>)}
       </ul>
-      <div class="list" id="post-list">
-        {posts.map((post) => (
+    </div>
+    <div class="blog-card-grid" id="post-list">
+        {remainingPosts.map((post) => (
           <PostCard title={post.data.title} description={post.data.description} href={`/blog/${post.id}/`} date={post.data.date} category={post.data.category} tags={post.data.tags} />
         ))}
-      </div>
     </div>
   </section>
 
