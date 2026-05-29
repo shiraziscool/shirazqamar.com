@@ -191,20 +191,25 @@ const brandStories = [
         Whether you’re a founder with an idea or an established business ready to scale, I’d love to explore how we can work together.
       </p>
     </div>
-    <form class="contact-form" action={`mailto:${site.email}`} method="post" enctype="text/plain">
-      <label>
-        <span>Name</span>
-        <input name="name" autocomplete="name" required />
-      </label>
-      <label>
-        <span>Email</span>
-        <input type="email" name="email" autocomplete="email" required />
-      </label>
-      <label class="full">
-        <span>What would you like to build?</span>
-        <textarea name="message" rows="5" required></textarea>
-      </label>
-      <button class="button light" type="submit">Send inquiry <span aria-hidden="true">→</span></button>
-    </form>
+    <div class="contact-form ghl-form-embed">
+      <iframe
+        src="https://link.fostio.com/widget/form/zJ1RVMnErFMIX1geu8Pb"
+        style="width:100%;height:100%;border:none;border-radius:8px"
+        id="inline-zJ1RVMnErFMIX1geu8Pb"
+        data-layout="{'id':'INLINE'}"
+        data-trigger-type="alwaysShow"
+        data-trigger-value=""
+        data-activation-type="alwaysActivated"
+        data-activation-value=""
+        data-deactivation-type="neverDeactivate"
+        data-deactivation-value=""
+        data-form-name="Ask Shiraz"
+        data-height="489"
+        data-layout-iframe-id="inline-zJ1RVMnErFMIX1geu8Pb"
+        data-form-id="zJ1RVMnErFMIX1geu8Pb"
+        title="Ask Shiraz"
+      ></iframe>
+    </div>
   </section>
+  <script src="https://link.fostio.com/js/form_embed.js"></script>
 </BaseLayout>
